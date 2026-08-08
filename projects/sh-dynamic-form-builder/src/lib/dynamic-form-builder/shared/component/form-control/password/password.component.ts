@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { FormGroup, UntypedFormControl } from '@angular/forms';
 import { IMainFieldItem } from '../../../model/main-field-item.interface';
 import { FormService } from '../../../service/form.service';
 @Component({
@@ -11,8 +11,8 @@ export class PasswordComponent {
   @Input() field!: IMainFieldItem;
   @Input() form!: FormGroup;
   show: boolean = false;
-  get control(): FormControl {
-    return this.form?.controls[this.field?.name] as FormControl;
+  get control(): UntypedFormControl {
+    return this.form?.controls[this.field?.name] as UntypedFormControl;
   }
   get size(): string {
     return this.formService.elementSize();

@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, FormGroup } from '@angular/forms';
 import { IMainFieldItem } from '../../../model/main-field-item.interface';
 import { ErrorService } from '../../../service/error.service';
 @Component({
@@ -10,8 +10,8 @@ import { ErrorService } from '../../../service/error.service';
 export class RadioComponent implements OnInit {
   @Input() field!: IMainFieldItem;
   @Input() form!: FormGroup;
-  get control(): FormControl {
-    return this.form?.controls[this.field?.name] as FormControl;
+  get control(): UntypedFormControl {
+    return this.form?.controls[this.field?.name] as UntypedFormControl;
   }
   constructor(private errorService: ErrorService) { }
   ngOnInit(): void {

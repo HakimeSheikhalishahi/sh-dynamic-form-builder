@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { IMainFieldItem } from '../../model/main-field-item.interface';
 import { FormService } from '../../service/form.service';
 
@@ -10,7 +10,7 @@ import { FormService } from '../../service/form.service';
 })
 export class ValidationErrorComponent {
   @Input() field!: IMainFieldItem;
-  @Input() control!: FormControl;
+  @Input() control!: UntypedFormControl;
   get simple(): boolean {
     return this.formService.hasSimpleValidationError();
   }

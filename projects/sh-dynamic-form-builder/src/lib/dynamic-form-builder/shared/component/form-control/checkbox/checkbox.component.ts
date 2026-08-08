@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { FormGroup, UntypedFormControl } from '@angular/forms';
 import { IMainFieldItem } from '../../../model/main-field-item.interface';
 @Component({
   selector: 'lib-checkbox',
@@ -9,8 +9,8 @@ import { IMainFieldItem } from '../../../model/main-field-item.interface';
 export class CheckboxComponent {
   @Input() field!: IMainFieldItem;
   @Input() form!: FormGroup;
-  get control(): FormControl {
-    return this.form?.controls[this.field?.name] as FormControl;
+  get control(): UntypedFormControl {
+    return this.form?.controls[this.field?.name] as UntypedFormControl;
   }
   constructor() { }
 }

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, FormGroup, Validators } from '@angular/forms';
 import { IFieldItem } from '../model/field-item.interface';
 import { IFormArrayFieldItem } from '../model/form-array-field-item.interface';
 import { IFormControlConfig } from '../model/form-control-config.interface';
@@ -72,7 +72,7 @@ export class FormService {
           break;
       }
     });
-    const ctrl: FormControl = new FormControl(field.defaultValue,
+    const ctrl: UntypedFormControl = new UntypedFormControl(field.defaultValue,
       Validators.compose(validatorArr));
     if (field.disable) {
       ctrl.disable();

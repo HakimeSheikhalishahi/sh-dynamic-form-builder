@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, FormGroup } from '@angular/forms';
 import { IMainFieldItem } from '../../../model/main-field-item.interface';
 import { ErrorService } from '../../../service/error.service';
 import { FormService } from '../../../service/form.service';
@@ -11,8 +11,8 @@ import { FormService } from '../../../service/form.service';
 export class FileComponent implements OnInit {
   @Input() field!: IMainFieldItem;
   @Input() form!: FormGroup;
-  get control(): FormControl {
-    return this.form?.controls[this.field?.name] as FormControl;
+  get control(): UntypedFormControl {
+    return this.form?.controls[this.field?.name] as UntypedFormControl;
   }
   get size(): string {
     return this.formService.elementSize();

@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, FormGroup } from '@angular/forms';
 import { IMainFieldItem } from '../../../model/main-field-item.interface';
 import { FormService } from '../../../service/form.service';
 
@@ -11,7 +11,7 @@ import { FormService } from '../../../service/form.service';
 export class NestedFormGroupComponent {
   @Input() field!: IMainFieldItem;
   @Input() form!: FormGroup;
-  @Input() control!: FormControl;
+  @Input() control!: UntypedFormControl;
   get nestedFormGroup(): FormGroup {
     return this.form?.controls[this.field?.name] as FormGroup;
   }

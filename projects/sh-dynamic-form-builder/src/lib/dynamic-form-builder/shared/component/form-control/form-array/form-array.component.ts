@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormArray, FormGroup } from '@angular/forms';
+import { UntypedFormArray, FormGroup } from '@angular/forms';
 import { IMainFieldItem } from '../../../model/main-field-item.interface';
 import { ErrorService } from '../../../service/error.service';
 import { FormService } from '../../../service/form.service';
@@ -17,8 +17,8 @@ export class FormArrayComponent implements OnInit {
   get size(): string {
     return this.formService.elementSize();
   }
-  get formArray(): FormArray {
-    return this.form.get(this.field?.name) as FormArray;
+  get formArray(): UntypedFormArray {
+    return this.form.get(this.field?.name) as UntypedFormArray;
   }
   constructor(
     private formService: FormService,

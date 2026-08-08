@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup, UntypedFormControl } from '@angular/forms';
+import { FormGroup, FormControl } from '@angular/forms';
 import { IFormArrayFieldItem } from '../../../model/form-array-field-item.interface';
 import { FormService } from '../../../service/form.service';
 @Component({
@@ -10,8 +10,8 @@ import { FormService } from '../../../service/form.service';
 export class FormArrayItemComponent implements OnInit {
   @Input() form!: any;
   @Input() field!: IFormArrayFieldItem;
-  get control(): UntypedFormControl {
-    return this.form?.controls[this.field?.name] as UntypedFormControl;
+  get control(): FormControl {
+    return this.form?.controls[this.field?.name] as FormControl;
   }
   get required() { return this.field?.validators?.some(x => x.rule == 'required') };
   get size(): string {

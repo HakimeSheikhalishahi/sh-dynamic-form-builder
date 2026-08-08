@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup, UntypedFormBuilder, UntypedFormArray } from '@angular/forms';
+import { FormGroup, FormBuilder, UntypedFormArray } from '@angular/forms';
 import { ButtonType } from './shared/enum/button-type.enum';
 import { FullWidth } from './shared/enum/full-width.enum';
 import { IButton } from './shared/model/button.interface';
@@ -33,7 +33,7 @@ export class DynamicFormBuilderComponent implements OnInit {
   url: string | ArrayBuffer | null = null;
   buttonsAlign: string = '';
   size: string = '';
-  constructor(private formBuilder: UntypedFormBuilder,
+  constructor(private formBuilder: FormBuilder,
     private changeDetectorRef: ChangeDetectorRef,
     private formService: FormService,
     private errorService: ErrorService

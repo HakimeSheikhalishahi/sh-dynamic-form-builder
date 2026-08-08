@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ChangeDetectorRef } from '@angular/core';
-import { UntypedFormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { DynamicFormBuilderComponent } from './dynamic-form-builder.component';
 import { IFormArrayFieldItem } from './shared/model/form-array-field-item.interface';
 import { IMainFieldItem } from './shared/model/main-field-item.interface';
@@ -25,7 +25,7 @@ describe('DynamicFormBuilderComponent', () => {
       declarations: [DynamicFormBuilderComponent],
       providers: [
         { provide: ChangeDetectorRef, useFactory: changeDetectorRefStub },
-        { provide: UntypedFormBuilder, useFactory: formBuilderStub },
+        { provide: FormBuilder, useFactory: formBuilderStub },
         { provide: FormService, useFactory: formServiceStub },
         { provide: ErrorService, useFactory: errorServiceStub }
       ]

@@ -1,6 +1,6 @@
 {
   "name": "sh-dynamic-form-builder",
-  "version": "2.7.9",
+  "version": "2.8.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

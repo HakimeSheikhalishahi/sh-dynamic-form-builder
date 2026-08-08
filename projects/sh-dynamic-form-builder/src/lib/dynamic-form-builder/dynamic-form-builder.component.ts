@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup, FormBuilder, UntypedFormArray } from '@angular/forms';
+import { FormGroup, FormBuilder, FormArray } from '@angular/forms';
 import { ButtonType } from './shared/enum/button-type.enum';
 import { FullWidth } from './shared/enum/full-width.enum';
 import { IButton } from './shared/model/button.interface';
@@ -101,7 +101,7 @@ export class DynamicFormBuilderComponent implements OnInit {
     }
   }
   public addform(field: IMainFieldItem) {
-    const formArray = this.formGroup?.get(field?.name) as UntypedFormArray;
+    const formArray = this.formGroup?.get(field?.name) as FormArray;
     const formArrayField = field.formArray?.fields;
     if (formArrayField?.length) {
       const form: FormGroup = this.formService.setFormGroup(formArrayField)
